@@ -1,0 +1,11 @@
+# Archivos temporales de lectura y renderizado
+/tmp/
+
+# Estado local de la interfaz de Obsidian
+/utsuelo_boveda/.obsidian/workspace.json
+/utsuelo_boveda/.obsidian/graph.json
+
+# Sistema operativo y editores
+Thumbs.db
+.DS_Store
+*.swp
