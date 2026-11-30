@@ -13,8 +13,8 @@ version: "piloto-0.4-s03"
 - [x] Formalización completa (`v3` / consolidada): [[F01_Formalizacion_SUN-FUN]], [[F02_Formalizacion_SUN-FUN]] y [[F03_Inicializacion_y_Stock_Inicial]].
 - [x] Replicación extendida SII `2026_2` (`scripts/`, `outputs/summary_sii_2026_2.json`, tablas `D4` y `D7-D`, y 8 figuras en `outputs/figures/`).
 - [x] Carpeta `06_Literatura_HISDAC/` y workspace skill `.agents/skills/cable-a-tierra-utsuelo/` (`APR-001`–`APR-010`, `EC-01`–`EC-09`).
-- [x] Ponencia Beamer **SOCHIGEO** (20 min) compilada y auditada en aislamiento (`slides_sochigeo_2026/sochigeo_2026_utsuelo.pdf` + `script.pdf` + `backups/sochigeo_2026_utsuelo.md`).
-- [x] **Suite pedagógica extendida Beamer (60 min)** compilada y auditada en aislamiento (`slides_pedagogico_2026/`: `v1_equilibrada.pdf`, `v2_exhaustiva.pdf`, `v3_pausada.pdf`, guiones `script_v1`–`v3.pdf` y `backups/comparativa_narrativas_V1_V2_V3.md`).
+- [x] Ponencia Beamer **SOCHIGEO** (20 min) en `presentaciones/slides_sochigeo_2026/` (`sochigeo_2026_utsuelo.tex` + `script.tex` + `backups/sochigeo_2026_utsuelo.md`; PDFs compilados localmente e ignorados en `.gitignore`).
+- [x] **Suite pedagógica extendida Beamer (60 min)** en `presentaciones/slides_pedagogico_2026/` (`v1_equilibrada.tex`, `v2_exhaustiva.tex`, `v3_pausada.tex`, guiones `script_v1`–`v3.tex` y `backups/comparativa_narrativas_V1_V2_V3.md`; PDFs compilados localmente e ignorados en `.gitignore`).
 - [x] Carpeta `08_Cierres_de_Sesion/` actualizada: [[S03_2026-11-30_Suite_Pedagogica_Beamer_V1_V2_V3]] (`passport: d772ec460380`).
 
 ## Próximos pasos prioritarios (arranque de `S04`)

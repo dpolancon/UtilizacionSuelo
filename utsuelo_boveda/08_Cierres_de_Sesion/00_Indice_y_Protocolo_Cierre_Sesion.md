@@ -24,7 +24,7 @@ actualizado: 2026-11-30
 
 | Sesión | Nota de cierre | Fecha | Passport activo | Estado / Foco principal |
 |---|---|---|---|---|
-| **S03** | [[S03_2026-11-30_Suite_Pedagogica_Beamer_V1_V2_V3]] | 2026-11-30 | `d772ec460380` (`v0.5-s03-pedagogical-suite-ready`) | Suite pedagógica extendida (60 min) en LaTeX/Beamer: tres narrativas comparativas (`v1_equilibrada.pdf`, `v2_exhaustiva.pdf`, `v3_pausada.pdf`, puntaje 100 `ship`) + guiones sincronizados (`script_v1`–`v3`, `45,1`–`45,4 min`), `EC-08`/`EC-09`/`APR-010` en `cable-a-tierra-utsuelo` y `slides_sochigeo_2026/` preservado intacto. |
+| **S03** | [[S03_2026-11-30_Suite_Pedagogica_Beamer_V1_V2_V3]] | 2026-11-30 | `d772ec460380` (`v0.5-s03-pedagogical-suite-ready`) | Suite pedagógica extendida (60 min) en `presentaciones/slides_pedagogico_2026/` (`v1_equilibrada`, `v2_exhaustiva`, `v3_pausada`, puntaje 100 `ship` + guiones `45,1`–`45,4 min`), `EC-08`/`EC-09`/`APR-010`, reestructuración bajo `presentaciones/` (versionando `.tex`/`.md` e ignorando PDFs/builds) y push a `origin/main`. |
 | **S02** | [[S02_2026-11-29_Consolidacion_F03_LS_y_Slides_SOCHIGEO]] | 2026-11-29 | `a890b1ee2a3e` (`v0.4-s02-sochigeo-ready`) | Acuerdos `A-001`–`A-008` cerrados, `F01`–`F03` consolidadas, series `LS_t(\kappa)` + auditoría Tabla 1 y ponencia Beamer SOCHIGEO (`sochigeo_2026_utsuelo.pdf` + `script.pdf`) compilada y verificada. |
 | **S01** | [[S01_2026-11-29_Reconciliacion_HISDAC_ReunionIP_y_Skill]] | 2026-11-29 | `84e30bdd5df1` (`v0.3-ip-meeting-ready`) | Replicación SII `2026_2`, corpus cerrado HISDAC-US, mesa `D1`–`D8` (marcas parciales IP), skill `cable-a-tierra-utsuelo` e infraestructura de cierres de sesión. |
 
