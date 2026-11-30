@@ -1,0 +1,335 @@
+% Guion del presentador — Version 2 (Exhaustiva) · 60 min totales (~46,5 min exposicion)
+% Sincronizado con v2_exhaustiva.tex y results.tex
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in,headheight=14pt]{geometry}
+\usepackage[spanish]{babel}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\input{results.tex}
+
+\definecolor{ScriptBlue}{HTML}{1F4E79}
+\definecolor{ScriptGray}{HTML}{666666}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{ScriptGray}{\PaperShortTitle}}
+\rhead{\small\textcolor{ScriptGray}{Guion V2 (Exhaustiva) · 60 min}}
+\cfoot{\thepage}
+
+\newcommand{\Click}[1]{\textcolor{ScriptBlue}{\textbf{[Clic #1]}}}
+\newcommand{\Pause}{\textcolor{ScriptGray}{\textit{[pausa]}}}
+\newcommand{\Cue}[1]{\par\nobreak\smallskip\noindent\textcolor{ScriptGray}{\footnotesize
+  \textbf{Guía en vivo:} #1}\par}
+
+\newcommand{\scriptopening}[2]{%
+  \Needspace{10\baselineskip}%
+  \section*{Apertura \hfill\normalfont\small\textcolor{ScriptGray}{#1}}
+  #2\par}
+\newcommand{\scriptframe}[3]{%
+  \Needspace{9\baselineskip}%
+  \par\medskip\noindent\textcolor{ScriptBlue}{\rule{\linewidth}{0.55pt}}%
+  \par\smallskip\noindent
+  \textbf{#1}\hfill\textcolor{ScriptGray}{\small #2}\par\smallskip
+  #3\par}
+\newcommand{\ScriptAppendix}{%
+  \clearpage
+  \section*{\mbox{Apéndice de preguntas} \hfill
+    \normalfont\small\textcolor{ScriptGray}{condicional; excluido del reloj de exposición}}}
+
+\title{Guion de taller (Versión 2: Exhaustiva)\\[0.25em]\large \PaperTitle}
+\author{\PaperAuthors}
+\date{\VenueDate\quad 60 minutos totales ($\sim$46,5 min exposición + preguntas)}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\scriptopening{0.4 min}{%
+  Buenos días a todas y todos. Soy \PresenterName{} y presento este trabajo junto con \CoauthorsSpoken{}.
+  Hoy revisaremos el sistema completo de ecuaciones del proyecto. Incluimos las cotas de reedificación y el sesgo retrospectivo exacto.
+  Cada símbolo se traducirá primero a lotes reales antes de leer los datos regionales.
+  \Cue{Saludo; versión exhaustiva con derivaciones de sesgo y reedificación en el tronco.}
+}
+
+\scriptframe{\KeyQuestion}{1.6 min}{%
+  Partamos por una pregunta concreta. ¿Por qué los mapas satelitales no bastan para medir cuánto suelo entra al mercado urbano?
+  Un sensor remoto capta techos y pavimentos sobre Santiago. Al hacerlo, mezcla terrenos privados transables con calles, veredas y plazas públicas. En Chile esas cesiones viales son bienes nacionales de uso público y no se transan. Descontar el espacio público reduce de manera sustancial la superficie comercializable efectiva de cualquier loteo. Si omitimos ese paso, exageramos la oferta disponible para vivienda o industria en cada comuna de la región.
+  Además, existe una distinción conceptual clave. El suelo es un recurso no producido que no se deprecia como un edificio. Lo que observamos en el tiempo es la transición de estado entre sitio eriazo y terreno utilizado. Un lote cambia de estado cuando levanta una obra útil ante el Servicio de Impuestos Internos. Unir cada predio privado con las fechas de sus obras vigentes permite reconstruir esa historia desde mil novecientos cuarenta. Hoy derivaremos la medición central y sus cotas de incertidumbre.
+  \Cue{Contraste satélite vs.\ mercado; espacio público BNUP; transición de estado vs.\ depreciación.}
+}
+
+\scriptframe{Este trabajo}{1.9 min}{%
+  Aquí sintetizamos el alcance empírico y formal del estudio. Explotamos los más de tres millones setecientos mil roles no agrícolas del catastro SII de dos mil veintiséis en la Región Metropolitana.
+  Nuestro primer resultado muestra un desplazamiento territorial nítido. \ResultHeadlineSpoken{} Mientras la periferia absorbe dos tercios del flujo reciente, el Gran Santiago alcanza ya setenta y tres por ciento de ocupación sobre su potencial neto. En toda la región esa tasa llega a sesenta y uno por ciento.
+  En segundo lugar, \ResultSupportSpoken{} Separar el stock completo de la ventana móvil evita confundir vejez constructiva con pérdida de ocupación. Además, en esta versión exhaustiva derivamos la cota exponencial de reedificación y la fórmula exacta del sesgo hacia atrás por ampliaciones posteriores.
+  La implicación de fondo es directa para las políticas de suelo. Debemos \ResultImplicationSpoken{} Pasemos ahora a construir paso a paso todo el sistema contable desde sus cimientos.
+  \Cue{3,73 M roles; titular regional; adelanto de cota de reedificación y sesgo look-back.}
+}
+
+\scriptframe{Hoja de ruta}{0.4 min}{%
+  Avanzaremos en cuatro etapas claras. Primero revisamos el dominio no agrícola, el diccionario completo y la consolidación de copropiedades. Luego estudiamos el potencial fijo y el suelo subutilizado. Después analizamos flujos, ventana móvil y cota de reedificación. Cerramos con la Avenida cuatro, el sesgo hacia atrás y la agenda futura.
+  \Cue{Cuatro etapas incluyendo cota de reedificación y sesgo look-back.}
+}
+
+\scriptframe{El continuo no agrícola del SII no equivale a suelo urbano}{1.7 min}{%
+  Despejemos dos confusiones clásicas del catastro chileno. Antes de escribir fórmulas debemos definir exactamente qué terrenos entran al estudio y dónde están ubicados.
+  Nuestro dominio abarca todo el suelo no agrícola de la Región Metropolitana. Suma casi ciento veintitrés mil hectáreas netas, divididas casi en mitades entre el Gran Santiago y el resto regional. Excluimos el millón cuatrocientas mil hectáreas clasificadas como suelo agrícola. Las tierras agrícolas quedan fuera porque siguen un régimen tributario y productivo distinto. Mezclar ambos regímenes deformaría cualquier serie metropolitana de expansión urbana.
+  El primer error común es creer que rural equivale a agrícola. En los datos reales, treinta y tres por ciento del suelo construido no agrícola está en áreas normativamente rurales. Allí se expanden parcelaciones habitacionales de baja densidad y grandes parques logísticos periféricos. Ignorar esas comunas rurales ocultaría el crecimiento metropolitano reciente.
+  El segundo cuidado es administrativo. El SII asigna códigos comunales internos que difieren de los códigos del INE. Santiago centro aparece en tres códigos internos distintos, mientras Puente Alto comparte prefijo con Pirque. Traducir esos códigos protege cada cálculo comunal desde la raíz. Así evitamos agregaciones erróneas en cualquier tabla regional o serie histórica.
+  \Cue{Dominio no agrícola; 32,9\% rural no agrícola; códigos internos SII vs.\ INE.}
+}
+
+\scriptframe{Diccionario catastral: del predio físico al agregado}{1.8 min}{%
+  Este diccionario será nuestra guía maestra. Cada símbolo representa un objeto material concreto de la ciudad y mantiene su color en todo el taller.
+  En la franja micro trabajamos con el predio consolidado y sus líneas constructivas vigentes. El terreno efectivo en azul ya descuenta calles y plazas públicas. Cada obra aporta además su superficie edificada y su año oficial de recepción municipal. Con esas tres variables construimos toda la cronología física predial. Ningún objeto queda abstracto ni desconectado de un rol tributario real de Santiago.
+  En la franja de stock dividimos el potencial neto no agrícola en cuatro compartimentos. Separamos suelo utilizado sobre el umbral, sitios eriazos, terrenos subutilizados en naranja y sitios ocupados sin año de construcción. Este último bloque reúne estacionamientos abiertos y canchas que tributan sin fecha. Así cada metro cuadrado tiene un compartimento explícito y verificable en todo corte anual.
+  En la tercera franja están los agregados efectivos sobre suelo libre de espacio público. Conviven el flujo y stock azul con la ventana de cuarenta años en ámbar y la cota de primera obra en verde.
+  Abajo incorporamos los objetos netos de demoliciones físicas en ámbar. Añadimos la cota paramétrica de reemplazo y la tasa exacta de sesgo hacia atrás por ampliaciones posteriores. Esta lámina nos orientará durante las siete derivaciones formales del bloque teórico.
+  \Cue{Presentar todas las franjas incluyendo $\hat{\Phi}_t$ y $\beta_{i,t}/\rho_t$; fijar paleta Okabe-Ito.}
+}
+
+\scriptframe{La asignación proporcional unifica filtro predial y lineal}{1.8 min}{%
+  Resolvamos el primer dilema operativo del registro predial. Cuando un lote tiene varias construcciones en distintos años, ¿qué unidad filtra la muestra y cómo se reparte el terreno?
+  Arriba definimos el universo elegible comparando lo construido total frente al terreno efectivo bajo un umbral llamado kappa. A la derecha repartimos ese terreno en proporción a los metros edificados de cada obra individual. Esta doble arquitectura resuelve la ambigüedad entre predios y obras constructivas.
+  \Click{2} Miremos primero el filtro predial en magenta. La regla evalúa la densidad constructiva completa del lote en dos mil veintiséis. Si una parcela grande tiene apenas una portería mínima por debajo del uno por ciento, el predio entero sale del universo activo. Así evitamos inflar la mancha urbana con lotes prácticamente vacíos. El filtro responde al tamaño real de ocupación del inmueble completo y mantiene limpia la muestra comunal.
+  \Click{3} En el segundo paso vemos la equivalencia algebraica. Al repartir el terreno proporcionalmente al tamaño de cada obra, cada línea individual hereda exactamente la misma constructibilidad del lote completo. Reconciliamos así las páginas cinco y seis del documento previo. El predio decide quién entra al universo y la línea ordena cuándo se activa cada fracción. Esta equivalencia matemática sostiene toda la contabilidad temporal posterior sin contradicciones entre escalas.
+  \Cue{Dilema de líneas; Clic 2 filtro predial; Clic 3 equivalencia y reconciliación p.5--p.6.}
+}
+
+\scriptframe{Consolidar al paño matriz evita multiplicar el terreno}{1.7 min}{%
+  Veamos esta regla en un edificio real de departamentos. En Chile cada departamento u oficina tiene su propio rol individual con metros edificados. Sin embargo, anota terreno igual a cero porque el suelo pertenece a un rol matriz llamado bien común.
+  Las tres primeras filas muestran ambos errores posibles. Si trabajamos solo con roles que declaran terreno positivo, todas las torres en altura desaparecen de la ciudad. Si cometemos el error opuesto y copiamos los mil metros del terreno en cada uno de los veinte departamentos, multiplicamos la superficie ocupada veinte veces. Cualquier comuna vertical como Santiago centro o Providencia quedaría completamente deformada en el papel.
+  La consolidación acordada agrupa todas las líneas constructivas sobre su paño matriz común. Así recuperamos exactamente mil metros cuadrados de suelo y una constructibilidad de uno coma dos. En condominios horizontales construidos por etapas vuelve a operar el reparto proporcional entre torres para fechar cada etapa constructiva con exactitud temporal.
+  Abajo mostramos el peso de los lotes simples. Cincuenta y seis por ciento de los predios activos tiene una sola línea, donde el umbral opera como interruptor binario de todo o nada y explica ochenta y siete por ciento de las exclusiones. Esta precisión catastral protege las cifras comunales de áreas densas y mixtas.
+  \Cue{Tabla 20 deptos vs.\ consolidación 9xxxx; interruptor todo-o-nada en 1 línea.}
+}
+
+\scriptframe{El potencial fijo separa ocupado, eriazo y subutilizado}{1.8 min}{%
+  Pasemos al segundo bloque contable del taller. ¿Qué ocurre con un terreno que tiene una obra mínima por debajo del umbral elegido?
+  La primera ecuación corrige la errata del borrador inicial y establece una identidad estricta. Todo el potencial neto no agrícola es una constante fija que se reparte entre suelo utilizado y suelo disponible. Ningún terreno del dominio desaparece al aplicar filtros más exigentes. Esta conservación de superficie mantiene intacto el balance comunal en cada año calendario del catastro.
+  \Click{2} En el término naranja destacado vemos el destino de los lotes excluidos. No se borran del mapa metropolitano ni cambian de condición jurídica. Ingresan en cambio a una subcuenta explícita de suelo subutilizado, junto con los sitios eriazos y los terrenos ocupados sin fecha de obra. Mantener fijo el potencial total permite seguir año a año cómo evoluciona esta bolsa de baja intensidad constructiva en toda la región metropolitana.
+  \Click{3} Abajo contrastamos dos tasas regionales de utilización. Mantener el denominador fijo mide qué fracción del potencial total está densamente ocupada. Recortar la subcuenta subutilizada del denominador achica la base de comparación. Ese recorte genera la ilusión estadística de una ciudad mucho más saturada sin haber levantado ninguna obra nueva. Comparar tasas entre comunas exige mantener invariable ese techo físico común y verificable en el tiempo.
+  \Cue{Dilema de lotes bajo kappa; Clic 2 subcuenta LS; Clic 3 sesgo de denominador.}
+}
+
+\scriptframe{Recortar el denominador infla la saturación aparente}{1.7 min}{%
+  Comprobemos esta ilusión con tres terrenos sencillos. Sumamos doce mil metros cuadrados repartidos en un sitio eriazo de mil metros, una parcela de diez mil con un galpón de doscientos, y un lote consolidado de mil metros.
+  Bajo el umbral suave de uno por ciento la parcela entra como suelo ocupado porque su densidad es de dos por ciento. Pero al exigir cinco por ciento de constructibilidad, pasa automáticamente a la subcuenta de suelo subutilizado. El suelo físico de nuestra ciudad ilustrativa sigue intacto. Solo cambió nuestra lupa estadística sobre los mismos tres predios y sus obras existentes en terreno urbano o rural.
+  Miremos las tasas al pie para ese cinco por ciento. Si mantenemos fijo el techo total de doce mil metros cuadrados, la utilización real es apenas ocho coma tres por ciento. Si borramos la parcela del denominador, la tasa salta artificialmente a cincuenta por ciento. Ese brinco de más de cuarenta puntos ocurre sin construir un solo metro cuadrado adicional ni modificar ningún rol vigente.
+  En la Región Metropolitana real, casi veintiocho mil hectáreas caen bajo el cinco por ciento y recortarlas infla la saturación regional en trece coma seis puntos porcentuales. Recordemos como límite que el filtro evalúa la densidad vigente hoy en dos mil veintiséis. Esta cautela evita sobreestimar consolidación temprana.
+  \Cue{Tabla 3 predios; 8,33\% vs.\ 50\%; puente a +13,58 pp en RM.}
+}
+
+\scriptframe{Dos tercios del suelo subutilizado están en área rural}{1.7 min}{%
+  Observemos el comportamiento real de esta subcuenta entre mil novecientos cuarenta y dos mil veintiséis. El gráfico sigue tanto la reserva acumulada como las tasas resultantes bajo ambos cortes positivos.
+  En el panel izquierdo la curva naranja muestra el crecimiento sostenido del suelo subutilizado bajo cinco por ciento hasta superar veintisiete mil setecientas hectáreas. Lo más revelador aparece al distinguir áreas urbanas y rurales. Dos tercios de esa reserva se localizan en área rural no agrícola fuera del Gran Santiago, impulsados por parcelas de agrado y grandes lotes periféricos. Bajo el corte de uno por ciento esa reserva bordea diez mil hectáreas con igual concentración rural y tendencia similar.
+  En el panel derecho comparamos las tasas con denominador fijo en línea continua frente al denominador recortado en línea punteada. En el Gran Santiago la tasa con denominador fijo llega a setenta y tres por ciento bajo uno por ciento. En el resto regional el sesgo de denominador supera trece puntos porcentuales bajo cinco por ciento.
+  Además, quince mil setecientos seis predios comenzaron por debajo del cinco por ciento y luego ampliaron sus obras hasta graduarse al universo activo. Así medimos transición real hacia mayor densidad constructiva y ocupación efectiva en las comunas.
+  \Cue{Panel LS izquierdo vs.\ tasas u derecho; 67,5\% rural y graduación.}
+}
+
+\scriptframe{Cada línea fechada activa una cuota del terreno predial}{1.8 min}{%
+  Avancemos al tercer bloque para construir series temporales anuales. Queremos transformar millones de registros tributarios en una trayectoria continua desde mil novecientos cuarenta.
+  Arriba definimos el impulso y el stock de cada línea constructiva junto con su ancla exacta en la superficie del predio. Abajo sumamos esos aportes sobre todos los predios elegibles para formar las series metropolitanas. Cada pieza microeconómica cierra aritméticamente antes de pasar al agregado regional. Ningún predio recibe peso superior a su superficie física ni genera doble conteo temporal.
+  \Click{2} En el primer paso cada obra activa su cuota proporcional de terreno únicamente en su año de recepción municipal. Al llegar al corte vigente de dos mil veintiséis, sumar todas las cuotas dentro de un mismo lote reconstruye con exactitud su terreno físico completo. No sobra ni falta ningún metro cuadrado en ningún inmueble, sin importar cuántas ampliaciones acumule ni en qué décadas diferentes ocurran.
+  \Click{3} En el segundo paso agregamos esos aportes para obtener el flujo anual y su inducción retrospectiva desde el stock actual. Restar los flujos posteriores equivale a sumar las construcciones que siguen en pie hoy. Es decisivo recordar el supuesto implícito: reconstruir hacia atrás desde un solo corte ignora cualquier edificación demolida por completo antes de dos mil veintiséis. Más adelante acotaremos formalmente ese vacío estructural del corte.
+  \Cue{Micro-macro; Clic 2 ancla en $A_i$; Clic 3 inducción retrospectiva sin demoliciones.}
+}
+
+\scriptframe{Un lote por etapas reparte su suelo según avance edificado}{1.7 min}{%
+  Veamos el cálculo paso a paso en un terreno por etapas. Tomemos un lote industrial de cinco mil metros cuadrados construido entre mil novecientos noventa y dos mil quince. Este caso reproduce el ejemplo numérico de la página seis del documento base.
+  En mil novecientos noventa se edifica una nave de quinientos metros cuadrados, equivalente a diez por ciento del total final, por lo que activa quinientos metros de suelo ese año. En el año dos mil se añaden mil quinientos metros edificados y se activan mil quinientos metros de terreno. En dos mil quince se levantan los últimos tres mil metros construidos y el stock acumulado del lote cierra exactamente en cinco mil metros cuadrados. En ningún momento el stock predial supera su superficie física ni altera las hectáreas totales del rol ni su avalúo de terreno.
+  De este modo ninguna ampliación futura vuelve a contar el mismo paño físico dos veces. En la Región Metropolitana aplicamos exactamente esta regla aritmética sobre cuatro millones novecientas mil líneas válidas. Además separamos cincuenta mil doscientas setenta y tres líneas con año cero para evitar contaminar la serie histórica. Así preservamos la limpieza de cada año calendario y evitamos sesgos artificiales en la medición agregada regional.
+  \Cue{Tabla 5.000 m2 en 3 etapas; puente a 4,93 M líneas válidas.}
+}
+
+\scriptframe{El flujo efectivo se desplazó fuera del Gran Santiago}{1.8 min}{%
+  Miremos ahora el primer gran resultado empírico sobre la expansión metropolitana. Esta figura compara el flujo anual efectivo de suelo desde mil novecientos cuarenta hasta dos mil veinticinco.
+  Abajo en azul aparece el Gran Santiago y arriba en naranja toda la Región Metropolitana. El panel derecho impone de forma uniforme nuestro umbral central de uno por ciento en toda la serie. Así corregimos los saltos de muestra entre tablas del manuscrito previo y comparamos exactamente el mismo universo a lo largo de ochenta y seis años continuos de crecimiento urbano.
+  Hasta fines de los años noventa ambos territorios crecen en paralelo hasta bordear dos mil quinientas hectáreas anuales en la región. Desde el año dos mil ocurre una clara bifurcación territorial. El flujo regional se estabiliza en torno a mil quinientas hectáreas por año, mientras la contribución del Gran Santiago desciende de forma sostenida. En el último quinquenio la capital absorbe apenas cuatrocientas veintinueve hectáreas anuales frente a mil cuatrocientas noventa y una en toda la región.
+  En promedios por década, la capital concentraba ochenta y ocho por ciento del flujo en los sesenta y sesenta y nueve por ciento en los noventa. Entre dos mil veinte y dos mil veinticinco cae a treinta y uno por ciento. El dinamismo físico se desplazó fuera del núcleo consolidado hacia nuevas comunas periféricas y ejes productivos.
+  \Cue{Lectura fig04; meseta regional ~1.500 ha/año y caída GS/RM de 0,88 a 0,31.}
+}
+
+\scriptframe{El suelo logístico duplica su peso entre 1980 y 2025}{1.7 min}{%
+  Esta tabla revela qué actividades urbanas explican esa expansión territorial reciente. Desagregamos el stock efectivo acumulado por destino catastral en la Región Metropolitana bajo el umbral de uno por ciento.
+  El uso habitacional sigue liderando el crecimiento físico de la ciudad. Pasa de doce mil seiscientas ochenta hectáreas en mil novecientos ochenta a más de cincuenta y un mil hectáreas en dos mil veinticinco. Sin embargo, su peso relativo retrocede casi dos puntos porcentuales en ese lapso. Educación, comercio y salud muestran ajustes leves, mientras la industria tradicional mantiene una participación estable cercana a siete por ciento del total metropolitano.
+  El gran protagonista estructural está en la segunda fila en negrita. El suelo destinado a bodegas y almacenaje salta desde seiscientas setenta y siete hectáreas en mil novecientos ochenta hasta cinco mil setecientas ochenta en dos mil veinticinco. Su cuota territorial más que se duplica, subiendo desde tres coma nueve hasta ocho por ciento del total regional. En términos absolutos se multiplica por más de ocho veces en cuarenta y cinco años.
+  Sumado al crecimiento de los estacionamientos hacia casi cuatro mil cuatrocientas hectáreas, los datos tributarios confirman una intensa transformación logística hacia los bordes y carreteras metropolitanas. La periferia productiva cambió de perfil físico y escala espacial de forma duradera.
+  \Cue{Tabla 3; contraste Habitacional vs.\ Bodega y almacenaje (+4,14 pp).}
+}
+
+\scriptframe{La ventana de 40 años difiere del stock efectivo y neto}{1.9 min}{%
+  Pasemos al cuarto bloque para resolver una ambigüedad conceptual central del proyecto. En discusiones previas la palabra neto designaba a la vez un recorte temporal y el descuento por demoliciones físicas.
+  Arriba definimos la ventana móvil de cuarenta años en ámbar y su razón de cobertura respecto del stock total en azul. Abajo formalizamos los flujos y stocks verdaderamente netos al restar demoliciones físicas, junto con la identidad algebraica que conecta ambas medidas. Aclarar estos cuatro objetos evita malentendidos en cualquier debate interdisciplinario sobre desgaste o vacancia física del suelo urbano.
+  \Click{2} Miremos primero la ventana móvil arriba. Suma únicamente las obras recibidas durante los últimos cuarenta años. Por simple aritmética calendaria, cuando un edificio en pie cumple cuarenta y un años sale por la izquierda de la ventana. Esa salida no significa demolición física ni depreciación económica del terreno. Simplemente refleja envejecimiento del inmueble respecto de un horizonte móvil corto sin perder vigencia tributaria activa ni ocupación real.
+  \Click{3} Siguiendo el acuerdo terminológico definitivo, llamamos efectivo al suelo exento de espacio público en toda serie observada. Reservamos el término neto exclusivamente para los flujos y stocks que descuentan demoliciones acumuladas. La identidad puente muestra que la ventana móvil mezcla crecimiento neto del stock con reposición de obras demolidas durante esos cuarenta años. Distinguir ambas dimensiones ordena todo el vocabulario contable del equipo de investigación.
+  \Cue{Clic 2 salida de ventana por edad; Clic 3 efectivo ex-BNUP vs.\ neto ex-demoliciones.}
+}
+
+\scriptframe{Salir de la ventana móvil no desocupa ni deprecia el suelo}{1.7 min}{%
+  Ilustremos ambos mecanismos con dos lotes idénticos de mil metros cuadrados. Comparamos su registro en dos mil diez y dos mil veinticinco bajo cada definición.
+  En el primer lote se construye un edificio en mil novecientos setenta y cinco que sigue plenamente habitado en dos mil veinticinco. En dos mil diez suma mil metros tanto en el stock observado como en la ventana móvil. Al cumplir cincuenta años en dos mil veinticinco, su valor en la ventana móvil cae a cero sin que haya existido demolición ni depreciación del suelo. Su stock observado sigue intacto en mil metros cuadrados. Este caso describe miles de viviendas consolidadas en Ñuñoa o Providencia que siguen plenamente activas y ocupadas hoy en la ciudad.
+  En el segundo lote un galpón de mil novecientos setenta y cinco sí fue demolido por completo en dos mil dieciocho, pasando a sitio eriazo.
+  En el catastro único de dos mil veintiséis ese galpón ya no deja rastro histórico. Por eso el stock neto verdadero en dos mil diez sumaba dos mil metros entre ambos predios, mientras el corte único actual solo alcanza a ver mil metros. Esa brecha demuestra por qué necesitamos cotas explícitas de reemplazo para interpretar las décadas iniciales de cualquier ciudad madura.
+  \Cue{P1 edificio de 50 años vs.\ P2 demolido en 2018; $\Phi$ vs.\ $SUN_{\mathrm{obs}}$.}
+}
+
+\scriptframe{En el Gran Santiago la ventana ya omite 38,5\% del stock}{1.7 min}{%
+  Veamos cuánto pesa esta brecha en las series reales desde mil novecientos ochenta hasta dos mil veinticinco. Comparamos el Gran Santiago a la izquierda y toda la Región Metropolitana a la derecha.
+  La línea ámbar inferior traza la ventana móvil de cuarenta años y la curva azul central representa el stock acumulado observado. Arriba en verde y ámbar añadimos las cotas de inicialización y reemplazo edilicio para enmarcar el rango histórico posible. Esta lectura simultánea ordena todos los estimadores bajo una misma escala métrica comparable y transparente para todo lector.
+  En mil novecientos ochenta la ventana cubría ochenta y cinco coma siete por ciento del stock en la capital porque casi todas las obras sobrevivientes eran posteriores a mil novecientos cuarenta. Con el paso de las décadas, las grandes promociones edificadas entre mil novecientos cincuenta y mil novecientos ochenta y cuatro superan los cuarenta años y salen de la ventana. La curva ámbar se despega de la curva azul por simple paso del tiempo constructivo.
+  Hacia dos mil veinticinco esa cobertura desciende a sesenta y uno coma cinco por ciento en el Gran Santiago. Treinta y ocho coma cinco por ciento del stock capitalino queda omitido. En toda la región casi veinte mil hectáreas anteriores a mil novecientos ochenta y cuatro siguen activas fuera de la ventana. Ignorar ese stock maduro sesgaría cualquier diagnóstico urbano reciente sobre escasez de suelo.
+  \Cue{Lectura fig05; caída cobertura 85,7\% -> 61,5\% y 19.814 ha pre-1984.}
+}
+
+\scriptframe{Una tasa anual de reemplazo acota la sobrescritura pasada}{1.8 min}{%
+  En esta versión exhaustiva incorporamos directamente la cota paramétrica para corregir la sobrescritura de fechas. Cuando un lote se demuele y se reedifica por completo, el catastro solo conserva el año del edificio nuevo y borra el año original.
+  La primera ecuación muestra que el stock neto verdadero en cualquier año pasado supera al stock observado hoy en todas las demoliciones y reemplazos posteriores. Abajo escribimos la cota ajustada mediante una tasa anual compuesta de reemplazo llamada lambda. Esta derivación explícita convierte la ceguera hacia atrás de un corte único en un intervalo calculable, transparente y verificable.
+  \Click{2} Miremos el término acumulado destacado en ámbar. La reconstrucción retrospectiva simple asume que ninguna estructura antigua fue demolida o reemplazada después. Al retroceder cuarenta o cincuenta años esa subestimación se acumula exponencialmente. Cada año sin observación multiplica la pérdida de memoria física del catastro sobre reemplazos ocurridos antes. Ignorar ese desgaste de memoria sesgaría las comparaciones de largo plazo entre barrios antiguos y nuevos de la ciudad.
+  \Click{3} Para acotar esa ceguera hacia atrás aplicamos un factor compuesto con tasa anual de cero coma siete por ciento calibrada entre dos mil dieciocho y dos mil veinticuatro. Esa cota superior queda siempre acotada por el techo físico de predios edificables existentes hoy en cada comuna. Así combinamos disciplina actuarial con consistencia espacial rigurosa y límites físicos reales.
+  \Cue{Nuevo bloque 4b V2; Clic 2 subestimación hacia atrás; Clic 3 factor exponencial lambda=0,7\%.}
+}
+
+\scriptframe{Un reemplazo de 0,7\% eleva en 38\% la cota de stock en 1980}{1.7 min}{%
+  Comprobemos aritméticamente qué implica ese ajuste compuesto a lo largo de cuarenta y seis años. Calculamos exactamente cuánto cambia el piso histórico entre mil novecientos ochenta y dos mil veintiséis.
+  Con una tasa anual de cero coma siete por ciento, el factor inverso elevado a cuarenta y seis años resulta uno coma trescientos ochenta y uno. Así, cada mil metros cuadrados observados en mil novecientos ochenta equivalen a mil trescientos ochenta y un metros bajo la cota ajustada. Eso representa un incremento de treinta y ocho coma uno por ciento sobre la lectura sin ajuste. La sensibilidad acumulada aumenta cuanto más atrás fijemos el año base del estudio histórico.
+  Al aplicar esa misma escala al catastro real, el stock de mil novecientos ochenta en el Gran Santiago sube desde catorce mil seiscientas hectáreas hasta veinte mil cien hectáreas. En toda la Región Metropolitana pasa desde diecisiete mil ochocientas hasta veinticuatro mil seiscientas hectáreas. El nivel de partida cambia sustancialmente en las comunas centrales más antiguas de la metrópoli.
+  Con este piso inicial más alto, la tasa de crecimiento logarítmico acumulado entre mil novecientos ochenta y dos mil veintitrés cambia de ritmo. En la capital desciende desde uno coma once hasta cero coma setenta y nueve, delimitando con rigor las demoliciones ocultas. Este ejercicio prueba el alcance real del reemplazo edilicio en el centro consolidado.
+  \Cue{Tabla EC-09b; $(1-0{,}007)^{-46}=1{,}381$; puente a GS y RM en 1980.}
+}
+
+\scriptframe{La primera obra acota la activación en lotes multi-año}{1.8 min}{%
+  Entremos ahora al quinto bloque del estudio. Queremos saber si nuestra reconstrucción desde mil novecientos ochenta cambia según cómo tratemos las ampliaciones dentro de un mismo lote.
+  Arriba formalizamos el estimador alternativo basado en la fecha de la primera obra sobreviviente en color verde. Abajo definimos su distancia exacta respecto de nuestro estimador proporcional central en color azul. Contrastar ambas reglas revela cuánta expansión ocurre reutilizando terrenos ya iniciados antes. Este contraste completa nuestra batería de pruebas temporales sobre lotes complejos de múltiples épocas.
+  \Click{2} El estimador verde asigna el cien por ciento del lote al año de su edificación sobreviviente más antigua. Evita así que una ampliación posterior reduzca retroactivamente la ocupación asignada al pasado. Sin embargo, la literatura urbana sobre Estados Unidos advierte el sesgo opuesto: basta un pequeño galpón en mil novecientos setenta para declarar urbanizada una hectárea entera desde esa fecha temprana. Atribuir lotes enormes a casetas tempranas exagera la saturación histórica y oculta procesos recientes de consolidación.
+  \Click{3} Por esa razón mantenemos el reparto proporcional como serie central, conservando la suma exacta entre flujo anual y stock. La diferencia verde opera como cota micro-predial que mide cuánto suelo se activó después de mil novecientos ochenta dentro de lotes ya iniciados antes. No encuadramos esta brecha como margen extensivo ni intensivo. Respetamos así el alcance estricto del modelo actual y sus acuerdos contables.
+  \Cue{Avenida 4; Clic 2 cota prim y sesgo de comisión; Clic 3 activación $R^{\mathrm{intra}}$.}
+}
+
+\scriptframe{Setenta y dos por ciento tiene brecha intra-predial cero}{1.7 min}{%
+  Ilustremos esta divergencia en un predio concreto de mil metros cuadrados. Tiene una casa de doscientos metros edificada en mil novecientos setenta y una ampliación de ochocientos metros levantada en dos mil diez.
+  Al fotografiar el año base mil novecientos ochenta, nuestra regla proporcional asigna doscientos metros cuadrados a ese año inicial y registra los ochocientos metros restantes como flujo activado en dos mil diez. La regla de primera obra atribuye en cambio los mil metros completos a mil novecientos setenta. Ambos métodos coinciden en el stock final pero difieren en la fecha de entrada al stock activo urbano.
+  La diferencia de ochocientos metros cuadrados mide exactamente la activación escalonada ocurrida después de mil novecientos ochenta dentro de ese terreno antiguo. En barrios urbanos consolidados representa ampliaciones sucesivas sobre sitios ya parcialmente edificados donde conviven estructuras de distintas décadas.
+  Lo tranquilizador al mirar los datos reales de la Región Metropolitana es su concentración acotada. Setenta y dos coma cinco por ciento de los predios tiene una sola línea o varias obras del mismo año, donde la brecha es exactamente cero. Toda la diferencia proviene del veintisiete coma cinco por ciento de lotes multi-año. Así acotamos exactamente dónde incide este fenómeno micro-predial y dónde coinciden por diseño ambos métodos.
+  \Cue{Tabla EC-02; 72,5\% uni-año vs.\ 27,5\% multi-año en RM.}
+}
+
+\scriptframe{La activación pos-1980 explica 12,4\% del flujo en GS}{1.8 min}{%
+  Este gráfico evalúa las cuatro trayectorias de crecimiento acumulado desde mil novecientos ochenta. A la izquierda observamos el Gran Santiago y a la derecha el conjunto de la Región Metropolitana en escala logarítmica natural.
+  De abajo hacia arriba aparecen la ventana móvil en ámbar, el estimador proporcional azul, la cota de primera obra verde punteada y el ajuste paramétrico por reemplazo en ámbar superior. Usar escala logarítmica permite leer directamente la tasa acumulada como distancia vertical sobre cada curva. Así evaluamos velocidades relativas sin distorsiones de escala absoluta ni sesgos visuales en la serie temporal.
+  En el Gran Santiago, donde las ampliaciones y renovaciones sobre lotes antiguos son frecuentes, el crecimiento logarítmico entre mil novecientos ochenta y dos mil veintitrés cambia de forma visible. Desciende desde uno coma once bajo la regla proporcional hasta cero coma ochenta y nueve bajo la cota de primera obra. En el resto de la región predomina suelo nuevo de un solo ciclo y la distancia es mucho más estrecha entre ambas curvas.
+  Esas tres mil setecientas noventa y cuatro hectáreas de diferencia equivalen a doce coma cuatro por ciento de todo el flujo capitalino posterior a mil novecientos ochenta. Frente a ocho por ciento regional, confirma el peso sostenido de la activación escalonada en lotes antiguos dentro de la capital chilena.
+  \Cue{Lectura fig06; 1,114 vs.\ 0,888 y 12,38\% en GS sin usar lenguaje de márgenes.}
+}
+
+\scriptframe{Toda ampliación posterior comprime la cuota del pasado}{1.9 min}{%
+  Derivemos ahora la fórmula exacta del sesgo retrospectivo dentro del estimador proporcional. Queremos explicitar matemáticamente por qué las ampliaciones modernas comprimen la cuota asignada al pasado desde un corte único.
+  Arriba comparamos el flujo que habría medido un catastro levantado en el propio año histórico frente al flujo que calculamos hoy desde dos mil veintiséis. Abajo agregamos esa brecha individual en una tasa proporcional metropolitana. Esta demostración cierra el puente teórico entre datos estáticos y paneles reales. Pocos estudios de suelo explicitan esta distorsión algebraica con tanta precisión aritmética y claridad empírica en el análisis urbano.
+  \Click{2} Miremos primero el signo del término destacado para cada predio. Como la superficie edificada acumulada en un lote sin demoliciones nunca disminuye hacia el futuro, el stock construido en dos mil veintiséis supera o iguala al del año histórico. Por lo tanto, la diferencia entre ambos recíprocos es siempre mayor o igual que cero. El sesgo tiene signo positivo conocido sin ambigüedad alguna en todos los años pasados del registro.
+  \Click{3} Al sumar sobre todos los lotes y dividir por el flujo histórico original, obtenemos la fracción del flujo pasado que queda comprimida hacia atrás por ampliaciones posteriores. Por identidad algebraica exacta, en el corte actual de dos mil veintiséis esa tasa agregada de sesgo vale cero. Así queda demostrada la convergencia exacta al presente en todo el dominio metropolitano.
+  \Cue{Nuevo bloque 5b V2; Clic 2 signo $\ge 0$ de $\beta_{i,t}$; Clic 3 tasa agregada $\rho_t$.}
+}
+
+\scriptframe{Cómo una ampliación en 2010 reescribe la historia de 1970}{1.7 min}{%
+  Veamos cómo opera esta compresión en el mismo lote de mil metros cuadrados. En mil novecientos setenta se construye una obra inicial de doscientos metros cuadrados.
+  Comparemos dos historias posibles para entender el mecanismo exacto. En el escenario sin ampliaciones posteriores, un catastro levantado en mil novecientos setenta habría asignado los mil metros completos a ese año. La mirada retrospectiva desde dos mil veintiséis asigna exactamente esos mismos mil metros, de modo que el sesgo individual es cero. Ambos observadores cuentan la misma trayectoria física sin pérdida de memoria constructiva ni alteración contable.
+  En el escenario con una ampliación de ochocientos metros cuadrados en dos mil diez, la historia cambia. El cálculo desde dos mil veintiséis reparte el terreno entre ambas fechas. Así reduce la cuota de mil novecientos setenta a apenas doscientos metros cuadrados y comprime la cifra histórica en ochocientos metros.
+  En el catastro real de la Región Metropolitana esta tasa agregada de sesgo empieza en cuarenta coma siete por ciento en mil novecientos cuarenta. Luego desciende a veintiocho por ciento en mil novecientos ochenta y cae a apenas tres coma nueve por ciento en dos mil veintitrés. Esta trayectoria muestra claramente cómo el sesgo se disipa al acercarnos al presente y valida las tendencias recientes.
+  \Cue{Tabla EC-09a; 1.000 vs.\ 200 m2; trayectoria empírica $\rho_t$ en RM.}
+}
+
+\scriptframe{Síntesis contable: qué identifica y qué acota un corte}{1.7 min}{%
+  Esta tabla resume el alcance exacto de los siete bloques formales sobre el catastro dos mil veintiséis. Distingue con precisión qué medimos de manera directa y qué fronteras permanecen bajo un único corte transversal.
+  Los bloques uno y dos consolidan cada copropiedad sin multiplicar terrenos. También mantienen fijo el potencial neto no agrícola y siguen año a año el suelo subutilizado y los predios graduados. Su frontera reside en que el filtro de constructibilidad evalúa la densidad observada al cierre final de dos mil veintiséis. Ninguna comuna pierde propiedades cuando preservamos constante el denominador potencial durante todo el período histórico.
+  Los bloques tres, cuatro y cuatro b construyen series limpias de flujo efectivo desde mil novecientos cuarenta. Separan además la ventana móvil de cuarenta años respecto del stock acumulado y acotan las reedificaciones ocultas mediante una tasa anual de reemplazo. Su límite es la ausencia de observación directa de demoliciones pasadas sin reemplazo posterior en el tiempo.
+  Finalmente, el bloque cinco y la fórmula de sesgo hacia atrás cuantifican con rigor la activación intra-predial multi-año. Dejan así perfectamente delimitado hasta dónde llega la reconstrucción sobre una sola fotografía fiscal y qué preguntas exigen series históricas completas.
+  \Cue{Cuadro integrador de los 7 bloques de V2.}
+}
+
+\scriptframe{Futuras investigaciones}{1.7 min}{%
+  El diagnóstico completo abre tres líneas prioritarias de investigación futura acordadas con el equipo. Cada una responde directamente a una frontera identificada durante esta exposición metodológica.
+  Primero, en esta etapa no adoptamos el marco de margen extensivo frente a margen intensivo de densificación. Adoptar ese enfoque exige desarrollar una contabilidad específica que separe formalmente el stock de terrenos que ingresan por primera vez al uso urbano respecto de los aumentos posteriores de constructibilidad dentro de cada lote. Esa formalización evitará mezclar expansión horizontal con densificación vertical en el papel.
+  Segundo, superar la restricción de un corte transversal único exige observar directamente demoliciones y reemplazos históricos que hoy quedan sobrescritos. Para lograrlo proyectamos ensamblar un panel longitudinal utilizando todas las bases históricas disponibles del Servicio de Impuestos Internos. Enlazar roles y líneas entre múltiples años permitirá medir directamente las verdaderas series netas de demoliciones en cada comuna de la región metropolitana.
+  Tercero, al recibir la tabla geocodificada completa y auditar las omisiones previas, agregaremos el suelo efectivo en grillas de un kilómetro cuadrado aplicando el índice de incertidumbre predial. Así uniremos contabilidad predial y cartografía urbana reproducible para el debate público metropolitano.
+  \Cue{Tres ejes: D5-C márgenes; panel con todas las bases SII; grilla 1x1 km + IPU.}
+}
+
+\scriptframe{Conclusión}{1.7 min}{%
+  Cerramos respondiendo la pregunta inicial con dos conclusiones respaldadas por todo el sistema formal. Cada cifra presentada hoy proviene de reglas transparentes sobre el catastro completo de la región.
+  Primero, la absorción anual de suelo efectivo en la Región Metropolitana sigue cerca de mil quinientas hectáreas por año. Sin embargo, el peso del Gran Santiago cayó desde ochenta y ocho hasta treinta y uno por ciento al desplazarse el desarrollo hacia el resto regional. Mientras tanto, el suelo logístico y de bodegaje más que duplicó su participación territorial desde mil novecientos ochenta.
+  Segundo, mantener fijo el potencial neto no agrícola visibiliza casi veintiocho mil hectáreas de suelo subutilizado. Dos tercios de esa reserva se concentran en áreas rurales no agrícolas fuera de la mancha consolidada. Al mismo tiempo, nuestras cotas de reedificación y sesgo hacia atrás acotan de forma transparente los límites de cualquier corte único. Separar cada componente entrega una base común para economistas, geógrafos y urbanistas en futuras discusiones.
+  La implicación de fondo es directa para las ciencias sociales y urbanas. Debemos \ResultImplicationSpoken{} Muchas gracias por su atención y quedamos abiertos a sus preguntas y comentarios de la sala.
+  \Cue{Síntesis breve de resultados y cotas; cerrar agradeciendo sin lámina extra.}
+}
+
+\ScriptAppendix
+
+\scriptframe{Dotaciones de suelo potencial y cuenta sin fecha (NBY)}{si preguntan}{%
+  En el corte dos mil veintiséis, el Gran Santiago y el resto regional suman potenciales netos cercanos a sesenta mil hectáreas cada uno. Sin embargo, su saturación difiere fuertemente. El resto de la región concentra más del doble de sitios eriazos y setenta por ciento del suelo subutilizado. Además reportamos aparte seis mil setecientas sesenta hectáreas sin año de construcción para mantener limpia la serie histórica.
+}
+
+\scriptframe{Diagnósticos formales, filtro dinámico D1-C y graduación}{si preguntan}{%
+  Esta figura reúne los diagnósticos de consistencia temporal del modelo. Arriba comparamos la cobertura de cuarenta años y la tasa agregada de sesgo hacia atrás. Abajo verificamos que el filtro global difiere en menos de tres por ciento respecto del filtro dinámico acumulado año a año. También registramos quince mil setecientos seis predios graduados bajo el corte de cinco por ciento.
+}
+
+\scriptframe{Sensibilidad de flujos a los umbrales de constructibilidad}{si preguntan}{%
+  Al comparar los tres umbrales de constructibilidad, la razón entre Gran Santiago y Región Metropolitana llega a cero coma treinta y uno entre dos mil veinte y dos mil veinticinco. Esa cifra se repite de manera idéntica sin filtro y con el corte central de uno por ciento. El filtro de cinco por ciento recorta sobre todo parcelas periurbanas y grandes paños logísticos.
+}
+
+\scriptframe{Flujos anuales por destino en Gran Santiago}{si preguntan}{%
+  Al desagregar por destino dentro del Gran Santiago, la moderación posterior al año dos mil alcanza tanto a vivienda como a comercio, industria y oficinas. Este patrón transversal refuerza que la menor absorción de terreno nuevo en el núcleo consolidado responde a la escasez de suelo vacante disponible.
+}
+
+\scriptframe{Sensibilidad del stock inicial a distintos años base}{si preguntan}{%
+  Esta matriz compara los tres años base mil novecientos cuarenta, mil novecientos cuarenta y seis y mil novecientos ochenta bajo la especificación central de uno por ciento. Aunque la incertidumbre por reemplazo edilicio crece hacia mil novecientos cuarenta, la brecha estructural entre Gran Santiago y resto regional se mantiene intacta en todas las cotas.
+}
+
+\scriptframe{Auditoría forense de la Tabla 1 y diseño IPU}{si preguntan}{%
+  Auditamos la Tabla 1 previa y verificamos los tres métodos de geocodificación allí reportados. Juntos suman tres millones ciento setenta y dos mil seiscientos sesenta y dos registros, equivalentes a noventa y ocho coma setenta y cuatro por ciento. El complemento faltante asciende a cuarenta mil trescientos ochenta y cuatro roles, revelando treinta y seis mil novecientos sesenta y tres omitidos que revisaremos al recibir la geocodificación.
+}
+
+\Needspace{7\baselineskip}
+\section*{Postura en preguntas y respuestas}
+Escuchar la pregunta completa y contar hasta tres antes de responder. Responder primero la versión más fuerte en una frase clara. Distinguir con transparencia qué identifica hoy el corte único y qué requiere el panel multi-catastro.
+
+\Needspace{8\baselineskip}
+\section*{Guía rápida en vivo}
+\raggedright\small
+\begin{enumerate}\setlength{\itemsep}{0.28em}
+  \item \textbf{\KeyQuestion} --- Satélite vs.\ suelo efectivo ex-BNUP.
+  \item \textbf{Este trabajo} --- Flujo RM \FUNRMRecent; GS/RM baja a \RatioRecent; cotas $\hat{\Phi}_t$ y $\beta_{i,t}$.
+  \item \textbf{Hoja de ruta} --- Cuatro etapas en veinte segundos.
+  \item \textbf{El continuo no agrícola del SII no equivale a suelo urbano} --- \RMLURuralPct{} en área rural $R$.
+  \item \textbf{Diccionario catastral: del predio físico al agregado} --- Mapa completo con $\hat{\Phi}_t$ y $\beta_{i,t}$.
+  \item \textbf{La asignación proporcional unifica filtro predial y lineal} --- \Click{2} $\mathcal{P}_\kappa$; \Click{3} $b_{i\ell}/a_{i\ell}\equiv B_i/A_i$.
+  \item \textbf{Consolidar al paño matriz evita multiplicar el terreno} --- Edificio \texttt{9xxxx} y 1 línea.
+  \item \textbf{El potencial fijo separa ocupado, eriazo y subutilizado} --- \Click{2} $LS$; \Click{3} $LN$ vs.\ $LN(\kappa)$.
+  \item \textbf{Recortar el denominador infla la saturación aparente} --- 3 predios; $+13{,}58\text{ pp}$ en RM.
+  \item \textbf{Dos tercios del suelo subutilizado están en área rural} --- Fig.\ 9 y graduación.
+  \item \textbf{Cada línea fechada activa una cuota del terreno predial} --- \Click{2} $f_{i\ell,t}$; \Click{3} inducción.
+  \item \textbf{Un lote por etapas reparte su suelo según avance edificado} --- Lote $5.000\,\mathrm{m}^2$.
+  \item \textbf{El flujo efectivo se desplazó fuera del Gran Santiago} --- Fig.\ 4: $0{,}88 \to 0{,}31$.
+  \item \textbf{El suelo logístico duplica su peso entre 1980 y 2025} --- Tabla 3: bodegaje $8{,}04\%$.
+  \item \textbf{La ventana de 40 años difiere del stock efectivo y neto} --- \Click{2} edad; \Click{3} efectivo vs.\ neto.
+  \item \textbf{Salir de la ventana móvil no desocupa ni deprecia el suelo} --- P1 vivo vs.\ P2 demolido.
+  \item \textbf{En el Gran Santiago la ventana ya omite 38,5\% del stock} --- Fig.\ 5 y $19.814{,}3\,\mathrm{ha}$.
+  \item \textbf{Una tasa anual de reemplazo acota la sobrescritura pasada} --- \Click{2} $R_\tau$; \Click{3} $\hat{\Phi}_t(\lambda)$.
+  \item \textbf{Un reemplazo de 0,7\% eleva en 38\% la cota de stock en 1980} --- \texttt{EC-09b} y GS/RM.
+  \item \textbf{La primera obra acota la activación en lotes multi-año} --- \Click{2} $SUN^{\mathrm{prim}}$; \Click{3} $R^{\mathrm{intra}}$.
+  \item \textbf{Setenta y dos por ciento tiene brecha intra-predial cero} --- \texttt{EC-02} y $72{,}5\%$ uni-año.
+  \item \textbf{La activación pos-1980 explica 12,4\% del flujo en GS} --- Fig.\ 6: $1{,}114$ vs.\ $0{,}888$.
+  \item \textbf{Toda ampliación posterior comprime la cuota del pasado} --- \Click{2} $\beta_{i,t}\ge 0$; \Click{3} $\rho_t$.
+  \item \textbf{Cómo una ampliación en 2010 reescribe la historia de 1970} --- \texttt{EC-09a} y $\rho_t$ RM.
+  \item \textbf{Síntesis contable: qué identifica y qué acota un corte} --- Cuadro de 7 bloques.
+  \item \textbf{Futuras investigaciones} --- Márgenes \texttt{D5-C}, panel multi-catastro SII, grilla $1\times 1\,\mathrm{km}$.
+  \item \textbf{Conclusión} --- Síntesis territorial, rigor formal e implicación final.
+\end{enumerate}
+
+\end{document}

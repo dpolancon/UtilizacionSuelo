@@ -1,0 +1,100 @@
+% Macros compartidos entre v1_equilibrada.tex, v2_exhaustiva.tex, v3_pausada.tex
+% y los guiones script_v1.tex, script_v2.tex, script_v3.tex.
+% Cada cifra empirica esta trazada a outputs/summary_sii_2026_2.json o outputs/tables/*.csv.
+
+\newcommand{\PaperTitle}{Stock y flujo de utilización efectivo de suelo no agrícola en la Región Metropolitana y el Gran Santiago, 1940--2025}
+\newcommand{\PaperShortTitle}{Utilización efectiva de suelo no agrícola (RM y GS)}
+\newcommand{\PaperAuthors}{Ivo Gasic, Clemente Larraín y Nestor Garza}
+\newcommand{\AuthorShort}{Gasic, Larraín y Garza}
+\newcommand{\PresenterName}{Clemente Larraín}
+\newcommand{\CoauthorsSpoken}{Ivo Gasic y Nestor Garza}
+\newcommand{\TitleAuthorBlock}{%
+  \begin{tabular}{@{}c@{\hspace{2.8em}}c@{\hspace{2.8em}}c@{}}
+    \AuthorAffil{Ivo Gasic}{} &
+    \AuthorAffil{Clemente Larraín}{} &
+    \AuthorAffil{Nestor Garza}{}
+  \end{tabular}}
+\newcommand{\TitleAffiliationBlock}{}
+\newcommand{\KeyQuestion}{¿Cuánto suelo entra al mercado urbano y cómo evoluciona?}
+\newcommand{\VenueDate}{Taller Metodológico · Ciencias Sociales y Estudios Urbanos · 2026}
+\newcommand{\VenueShort}{Taller Metodológico 2026}
+
+% ---- Cifras verificadas: outputs/summary_sii_2026_2.json ----
+\newcommand{\RMRolesTotal}{3.727.627}                  % summary_sii_2026_2.json: RM_roles_total
+\newcommand{\RMLinesValid}{4.925.268}                  % summary_sii_2026_2.json: RM_lines_valid
+\newcommand{\RMLinesYrZero}{50.273}                    % summary_sii_2026_2.json: RM_lines_yr_zero
+\newcommand{\RMAreaPosRoles}{1.502.141}                % summary_sii_2026_2.json: d7_tabla1_audit.sii_2026_2_rm_breakdown.area_pos
+\newcommand{\RMAreaZeroRoles}{2.225.486}               % summary_sii_2026_2.json: d7_tabla1_audit.sii_2026_2_rm_breakdown.area_zero
+\newcommand{\RMLNTotal}{122.963,2 ha}                  % summary_sii_2026_2.json: L_bars.RM.L1_noag_total
+\newcommand{\GSLNTotal}{62.182,4 ha}                   % summary_sii_2026_2.json: L_bars.GS.L1_noag_total
+\newcommand{\RMRestoLNTotal}{60.780,8 ha}              % summary_sii_2026_2.json: L_bars.RM_RESTO.L1_noag_total
+\newcommand{\RMLUTotal}{85.023,2 ha}                   % summary_sii_2026_2.json: L_bars.RM.LU_con_lineas_total
+\newcommand{\RMLUUEHa}{57.025,1 ha}                    % summary_sii_2026_2.json: L_bars.RM.LU_con_lineas_UE
+\newcommand{\RMLURuralHa}{27.998,1 ha}                 % summary_sii_2026_2.json: 85023.1822 - 57025.0697
+\newcommand{\RMLURuralPct}{32,9\%}                     % summary_sii_2026_2.json: (85023.1822 - 57025.0697)/85023.1822
+\newcommand{\RMLVWHa}{31.177,6 ha}                     % summary_sii_2026_2.json: L_bars.RM.LV_eriazos_W_total
+\newcommand{\GSLVWHa}{9.414,5 ha}                      % summary_sii_2026_2.json: L_bars.GS.LV_eriazos_W_total
+\newcommand{\RMRestoLVWHa}{21.763,2 ha}                % summary_sii_2026_2.json: L_bars.RM_RESTO.LV_eriazos_W_total
+\newcommand{\RMNBYHa}{6.763,6 ha}                      % summary_sii_2026_2.json: L_bars.RM.LU_sin_lineas_dest_noW_total
+\newcommand{\GSNBYHa}{4.530,2 ha}                      % summary_sii_2026_2.json: L_bars.GS.LU_sin_lineas_dest_noW_total
+\newcommand{\RMRestoNBYHa}{2.233,4 ha}                 % summary_sii_2026_2.json: L_bars.RM_RESTO.LU_sin_lineas_dest_noW_total
+\newcommand{\RMAgricHa}{1.426.914,1 ha}                % summary_sii_2026_2.json: L_bars.RM.Agricola_Total
+
+% ---- Cifras verificadas: d4_subcuenta_LS_y_sensibilidad_LN.csv y summary ----
+\newcommand{\GSUtilRecentPct}{72,73\%}                 % d4_subcuenta_LS_y_sensibilidad_LN.csv: GS k=0.01 2026 u_LN_fijo_pct
+\newcommand{\RMUtilRecentPct}{61,02\%}                 % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.01 2026 u_LN_fijo_pct
+\newcommand{\RMLSkZeroOneHa}{9.985,4 ha}               % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.01 2026 LS_acum_ha
+\newcommand{\RMLSkZeroOneUnits}{4.275}                 % summary_sii_2026_2.json: L_bars.RM.Excl_k01_units
+\newcommand{\RMLSkZeroOneRuralPct}{64,62\%}            % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.01 2026 LS_pct_R
+\newcommand{\RMLSkZeroFiveHa}{27.764,2 ha}             % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 LS_acum_ha
+\newcommand{\RMLSkZeroFiveUnits}{42.444}               % summary_sii_2026_2.json: L_bars.RM.Excl_k05_units
+\newcommand{\RMLSkZeroFiveRuralPct}{67,53\%}           % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 LS_pct_R
+\newcommand{\RMRestoLSkZeroFiveHa}{20.687,5 ha}        % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM_RESTO k=0.05 2026 LS_acum_ha
+\newcommand{\RMUtilFiveFijo}{46,57\%}                  % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 u_LN_fijo_pct
+\newcommand{\RMUtilFiveFilt}{60,15\%}                  % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 u_LN_kappa_pct
+\newcommand{\RMGapFivePP}{+13,58 pp}                   % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 brecha_u_pp
+\newcommand{\RMGradUnitsOne}{1.870}                    % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.01 2026 grad_units_acum
+\newcommand{\RMGradHaOne}{3.290,8 ha}                  % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.01 2026 grad_ha_acum
+\newcommand{\RMGradUnitsFive}{15.706}                  % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 grad_units_acum
+\newcommand{\RMGradHaFive}{5.658,5 ha}                 % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 grad_ha_acum
+
+% ---- Cifras verificadas: tabla2_fun_decadas_gs_rm.csv ----
+\newcommand{\RatioSixties}{0,88}                       % tabla2_fun_decadas_gs_rm.csv: 1960-69 Ratio_mean_k01
+\newcommand{\RatioNineties}{0,69}                      % tabla2_fun_decadas_gs_rm.csv: 1990-99 Ratio_mean_k01
+\newcommand{\RatioRecent}{0,31}                        % tabla2_fun_decadas_gs_rm.csv: 2020-25 Ratio_mean_k01
+\newcommand{\FUNRMRecent}{1.490,8 ha/año}              % tabla2_fun_decadas_gs_rm.csv: 2020-25 RM_mean_k01
+\newcommand{\FUNGSRecent}{429,0 ha/año}                % tabla2_fun_decadas_gs_rm.csv: 2020-25 GS_mean_k01
+
+% ---- Cifras verificadas: series_anuales_1940_2025.csv & sensibilidad_inicializacion_SUN_t0.csv ----
+\newcommand{\GSThetaEighty}{85,7\%}                    % series_anuales_1940_2025.csv: 12485.41 / 14573.30
+\newcommand{\GSThetaTwentyThree}{63,3\%}               % series_anuales_1940_2025.csv: 28121.35 / 44400.09
+\newcommand{\GSThetaTwentyFive}{61,5\%}                % series_anuales_1940_2025.csv: 27803.04 / 45219.22
+\newcommand{\RMSunTwentyThree}{72.413,4 ha}            % sensibilidad_inicializacion_SUN_t0.csv: RM k=0.01 SUN_obs_2023_ha
+\newcommand{\RMFacTwentyThree}{52.599,1 ha}            % sensibilidad_inicializacion_SUN_t0.csv: RM k=0.01 FAC_W40_2023_ha
+\newcommand{\GSSunEighty}{14.573,3 ha}                 % sensibilidad_inicializacion_SUN_t0.csv: GS k=0.01 t0=1980 SUN_obs_t0_ha
+\newcommand{\GSSunPrimEighty}{18.367,6 ha}             % sensibilidad_inicializacion_SUN_t0.csv: GS k=0.01 t0=1980 SUN_FBUY_t0_ha
+\newcommand{\GSPhiEighty}{20.132,3 ha}                 % sensibilidad_inicializacion_SUN_t0.csv: GS k=0.01 t0=1980 Phi_hat_lam007_t0_ha
+\newcommand{\RMSunEighty}{17.791,6 ha}                 % sensibilidad_inicializacion_SUN_t0.csv: RM k=0.01 t0=1980 SUN_obs_t0_ha
+\newcommand{\RMSunPrimEighty}{22.399,2 ha}             % sensibilidad_inicializacion_SUN_t0.csv: RM k=0.01 t0=1980 SUN_FBUY_t0_ha
+\newcommand{\RMPhiEighty}{24.578,1 ha}                 % sensibilidad_inicializacion_SUN_t0.csv: RM k=0.01 t0=1980 Phi_hat_lam007_t0_ha
+\newcommand{\GSLnProp}{1,114}                          % sensibilidad_inicializacion_SUN_t0.csv: GS k=0.01 t0=1980 ln_crec_t0_2023_SUN_obs
+\newcommand{\GSLnPrim}{0,888}                          % sensibilidad_inicializacion_SUN_t0.csv: GS k=0.01 t0=1980 ln_crec_t0_2023_FBUY
+\newcommand{\GSRIntraHa}{3.794,3 ha}                   % 18367.6 - 14573.3 (sensibilidad_inicializacion_SUN_t0.csv)
+\newcommand{\GSRIntraPct}{12,38\%}                     % sensibilidad_inicializacion_SUN_t0.csv: GS k=0.01 t0=1980 Pct_FlujoPost_t0_EnPrediosPre_t0
+\newcommand{\RMRIntraHa}{4.607,6 ha}                   % 22399.2 - 17791.6 (sensibilidad_inicializacion_SUN_t0.csv)
+\newcommand{\RMRIntraPct}{8,05\%}                      % sensibilidad_inicializacion_SUN_t0.csv: RM k=0.01 t0=1980 Pct_FlujoPost_t0_EnPrediosPre_t0
+
+% ---- Cifras verificadas: estructura predial y Tabla 1 (00_Interfaz_Reunion_IP / d7_auditoria) ----
+\newcommand{\RMOneLinePct}{56,0\%}                     % 00_Interfaz_Reunion_IP.md D3: 1 sola linea RM
+\newcommand{\RMSameYearMultiPct}{16,5\%}               % F03_Inicializacion_y_Stock_Inicial.md §3: varias lineas mismo anio
+\newcommand{\RMUniYearTotalPct}{72,5\%}                % F03_Inicializacion_y_Stock_Inicial.md §3: 56.0 + 16.5 = 72.5%
+\newcommand{\RMMultiYearPct}{27,5\%}                   % F03_Inicializacion_y_Stock_Inicial.md §3: predios multi-anio
+\newcommand{\RMExclOneLineOnePct}{86,7\%}              % 00_Interfaz_Reunion_IP.md D3: excluidos k=0.01 con 1 linea
+
+% ---- Frases de sintesis compartidas ----
+\newcommand{\ResultHeadlineSlide}{el flujo anual en RM se mantiene en \FUNRMRecent, pero la cuota del Gran Santiago cae de \RatioSixties{} a \RatioRecent.}
+\newcommand{\ResultHeadlineSpoken}{el flujo anual de la Región Metropolitana sigue cerca de mil quinientas hectáreas por año. Sin embargo, la cuota del Gran Santiago cae de ochenta y ocho a treinta y uno por ciento.}
+\newcommand{\ResultSupportSlide}{mantener $LN$ fijo visibiliza \RMLSkZeroFiveHa{} subutilizadas ($\kappa=0{,}05$) y separa $SUN_t^{\mathrm{obs}}$ de $FAC_t^{40}$.}
+\newcommand{\ResultSupportSpoken}{mantener fijo el potencial neto visibiliza casi veintiocho mil hectáreas subutilizadas. Además, separar el stock acumulado de la ventana móvil evita confundir antigüedad edilicia con pérdida de suelo.}
+\newcommand{\ResultImplicationSlide}{distinguir expansión espacial periurbana de activación en predios antiguos, abriendo paso al panel histórico del SII.}
+\newcommand{\ResultImplicationSpoken}{distinguir entre expansión hacia la periferia y activación dentro de lotes ya edificados. Así preparamos el terreno para el futuro panel histórico del catastro.}

@@ -1,0 +1,59 @@
+% Macros compartidos entre sochigeo_2026_utsuelo.tex y script.tex
+% Cada magnitud empirica esta trazada a outputs/summary_sii_2026_2.json o outputs/tables/*.csv
+
+\newcommand{\PaperTitle}{Stock y flujo de utilización efectivo de suelo no agrícola en la Región Metropolitana y el Gran Santiago, 1940--2025}
+\newcommand{\PaperShortTitle}{Utilización efectiva de suelo no agrícola (RM y GS)}
+\newcommand{\PaperAuthors}{Ivo Gasic, Clemente Larraín y Nestor Garza}
+\newcommand{\AuthorShort}{Gasic, Larraín y Garza}
+\newcommand{\PresenterName}{Clemente Larraín}
+\newcommand{\CoauthorsSpoken}{Ivo Gasic y Nestor Garza}
+\newcommand{\PaperAffiliations}{}
+\newcommand{\TitleAuthorBlock}{%
+  \begin{tabular}{@{}c@{\hspace{2.8em}}c@{\hspace{2.8em}}c@{}}
+    \AuthorAffil{Ivo Gasic}{} &
+    \AuthorAffil{Clemente Larraín}{} &
+    \AuthorAffil{Nestor Garza}{}
+  \end{tabular}}
+\newcommand{\TitleAffiliationBlock}{}
+\newcommand{\KeyQuestion}{¿Cuánto suelo entra al mercado urbano y cómo evoluciona?}
+\newcommand{\VenueDate}{Congreso SOCHIGEO · Diciembre 2026}
+\newcommand{\VenueShort}{SOCHIGEO 2026}
+\newcommand{\TitleDisclaimer}{}
+
+% Cifras verificadas en outputs/summary_sii_2026_2.json y outputs/tables/*.csv
+\newcommand{\RMRolesTotal}{3.727.627}                  % summary_sii_2026_2.json: RM_roles_total
+\newcommand{\RMLNTotal}{122.963,2 ha}                  % summary_sii_2026_2.json: L_bars.RM.L1_noag_total
+\newcommand{\GSLNTotal}{62.182,4 ha}                   % summary_sii_2026_2.json: L_bars.GS.L1_noag_total
+\newcommand{\RMRestoLNTotal}{60.780,8 ha}              % summary_sii_2026_2.json: L_bars.RM_RESTO.L1_noag_total
+\newcommand{\RMLURuralPct}{32,9\%}                     % summary_sii_2026_2.json: (85023.18-57025.07)/85023.18
+\newcommand{\RMNBYHa}{6.763,6 ha}                      % summary_sii_2026_2.json: L_bars.RM.LU_sin_lineas_dest_noW_total
+
+\newcommand{\RatioSixties}{0,88}                       % tabla2_fun_decadas_gs_rm.csv: 1960-69 Ratio_mean_k01
+\newcommand{\RatioNineties}{0,69}                      % tabla2_fun_decadas_gs_rm.csv: 1990-99 Ratio_mean_k01
+\newcommand{\RatioRecent}{0,31}                        % tabla2_fun_decadas_gs_rm.csv: 2020-25 Ratio_mean_k01
+\newcommand{\FUNRMRecent}{1.490,8 ha/año}              % tabla2_fun_decadas_gs_rm.csv: 2020-25 RM_mean_k01
+\newcommand{\FUNGSRecent}{429,0 ha/año}                % tabla2_fun_decadas_gs_rm.csv: 2020-25 GS_mean_k01
+
+\newcommand{\GSUtilRecentPct}{72,7\%}                  % d4_subcuenta_LS_y_sensibilidad_LN.csv: GS k=0.01 2026 u_LN_fijo_pct = 72.73
+\newcommand{\RMUtilRecentPct}{61,0\%}                  % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.01 2026 u_LN_fijo_pct = 61.02
+\newcommand{\RMLSkZeroOneHa}{9.985,4 ha}               % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.01 2026 LS_acum_ha
+\newcommand{\RMLSkZeroFiveHa}{27.764,2 ha}             % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 LS_acum_ha
+\newcommand{\RMLSkZeroFiveRuralPct}{67,5\%}            % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 LS_pct_R = 67.53
+\newcommand{\RMGradUnitsFive}{15.706}                  % d4_subcuenta_LS_y_sensibilidad_LN.csv: RM k=0.05 2026 grad_units_acum
+
+\newcommand{\GSThetaEighty}{85,7\%}                    % series_anuales_1940_2025.csv: 12485.41 / 14573.30
+\newcommand{\GSThetaTwentyFive}{61,5\%}                % series_anuales_1940_2025.csv: 27803.04 / 45219.22
+\newcommand{\RMSunTwentyThree}{72.413,4 ha}            % sensibilidad_inicializacion_SUN_t0.csv: RM k=0.01 SUN_obs_2023_ha
+\newcommand{\RMFacTwentyThree}{52.599,1 ha}            % sensibilidad_inicializacion_SUN_t0.csv: RM k=0.01 FAC_W40_2023_ha
+
+\newcommand{\GSLnProp}{1,114}                          % sensibilidad_inicializacion_SUN_t0.csv: GS k=0.01 t0=1980 ln_crec_t0_2023_SUN_obs
+\newcommand{\GSLnPrim}{0,888}                          % sensibilidad_inicializacion_SUN_t0.csv: GS k=0.01 t0=1980 ln_crec_t0_2023_FBUY
+\newcommand{\GSRIntraHa}{3.794,3 ha}                   % 18367.6 - 14573.3 (sensibilidad_inicializacion_SUN_t0.csv)
+\newcommand{\GSRIntraPct}{12,38\%}                     % sensibilidad_inicializacion_SUN_t0.csv: Pct_FlujoPost_t0_EnPrediosPre_t0
+
+\newcommand{\ResultHeadlineSlide}{el flujo anual en RM se mantiene en \FUNRMRecent, pero la participación del Gran Santiago cae de \RatioSixties{} a \RatioRecent.}
+\newcommand{\ResultHeadlineSpoken}{el flujo anual de la Región Metropolitana sigue cerca de mil quinientas hectáreas por año, mientras la participación del Gran Santiago cae de ochenta y ocho a treinta y uno por ciento.}
+\newcommand{\ResultSupportSlide}{mantener $LN$ fijo visibiliza \RMLSkZeroFiveHa{} de suelo subutilizado ($\kappa=0{,}05$) y separa la activación escalonada en predios multi-año.}
+\newcommand{\ResultSupportSpoken}{mantener fijo el potencial de suelo neto visibiliza casi veintiocho mil hectáreas subutilizadas. Además, permite acotar la activación escalonada en predios con varias etapas constructivas.}
+\newcommand{\ResultImplicationSlide}{distinguir expansión espacial periurbana de activación acumulada dentro de lotes existentes y proyectar el panel histórico multi-catastro.}
+\newcommand{\ResultImplicationSpoken}{distinguir entre expansión hacia el resto de la región y activación dentro de lotes existentes. Esto abre paso a formalizar márgenes y construir paneles multi-catastro.}

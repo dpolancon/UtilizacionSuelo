@@ -1,0 +1,33 @@
+% Preambulo comun para la suite pedagogica V1, V2 y V3
+\usepackage{econ-slides-house}
+\usepackage[spanish,es-noshorthands,es-nolists,es-noquoting]{babel}
+\input{results.tex}
+
+% Paleta semantica Okabe-Ito consistente con las figuras de outputs/figures/
+\colorlet{cEff}{cAccentA}         % Azul: suelo comercializable efectivo ocupado / GS
+\colorlet{cGS}{cAccentA}
+\colorlet{cSub}{cAccentB}         % Bermellon: umbral kappa / subcuenta LS(kappa) / RM
+\colorlet{cRM}{cAccentB}
+\colorlet{cPrim}{cAccentC}        % Verde-azulado: primera edificacion y_i^min / R^intra / RM Resto
+\colorlet{cNet}{cAccentD}         % Ambar: ventana movil FAC^40 y objetos netos de demoliciones
+\colorlet{cWindow}{cAccentD}
+
+% Cajas didacticas compactas (Modo C y bloques de primitives)
+\newtcolorbox{CableBox}[1]{%
+  colback=cEff!5, colframe=cEff!70!black, coltitle=white,
+  title={\textbf{Cable a tierra --- #1}}, fonttitle=\scriptsize,
+  boxsep=2pt, top=3pt, bottom=3pt, left=6pt, right=6pt,
+  boxrule=0.6pt, arc=1.5pt, fontupper=\scriptsize}
+
+\newtcolorbox{DictBox}[1]{%
+  colback=black!3, colframe=black!45, coltitle=white,
+  title={\textbf{#1}}, fonttitle=\scriptsize,
+  boxsep=2pt, top=2.5pt, bottom=2.5pt, left=6pt, right=6pt,
+  boxrule=0.55pt, arc=1.5pt, fontupper=\scriptsize}
+
+\graphicspath{{../../outputs/figures/}}
+
+\title[\PaperShortTitle]{\PaperTitle}
+\author[\AuthorShort]{\TitleAuthorBlock}
+\institute{\TitleAffiliationBlock}
+\date[\VenueShort]{\VenueDate}

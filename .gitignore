@@ -1,9 +1,22 @@
 # Archivos temporales de lectura y renderizado
 /tmp/
 
-# Aislamiento LaTeX/Beamer y binarios pesados de datos SII
-/slides_sochigeo_2026/
-/slides_pedagogico_2026/
+# Presentaciones LaTeX/Beamer: versionar fuentes y respaldos, ignorar PDFs y compilación
+/presentaciones/**/*.pdf
+/presentaciones/**/build/
+/presentaciones/**/build_*/
+/presentaciones/**/*.aux
+/presentaciones/**/*.log
+/presentaciones/**/*.nav
+/presentaciones/**/*.out
+/presentaciones/**/*.snm
+/presentaciones/**/*.toc
+/presentaciones/**/*.vrb
+/presentaciones/**/*.fls
+/presentaciones/**/*.fdb_latexmk
+/presentaciones/**/*.synctex.gz
+
+# Binarios pesados de datos SII
 /data/
 
 # Estado local de la interfaz de Obsidian
