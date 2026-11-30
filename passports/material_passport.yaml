@@ -1,0 +1,153 @@
+# Material Passport (Schema 9 - academic-pipeline v3.12.0)
+# Project: Formalizacion y Reformulacion de Utilizacion del Suelo en Chile (Catastro SII 2026-2)
+# Flags active: ARS_PASSPORT_RESET=1, ARS_CLAIM_AUDIT=1
+
+origin_skill: academic-pipeline
+origin_mode: full
+origin_date: '2026-11-27T16:16:00Z'
+verification_status: VERIFIED
+version_label: v0.5-s03-pedagogical-suite-ready
+content_hash: sha256:897438a64f73a728ff0de766d3f904f1caa1612cbb9fe56456a0f093d0013733
+slr_lineage: false
+upstream_dependencies:
+- doc_trabajo_UtSuelo_NoAgrChile_v1
+- utsuelo_boveda_piloto_0.1_formalizacion_v2
+- SII_BRORGA2441_NAC_2026_2
+repro_lock:
+  schema_version: '1.0'
+  stochasticity_declaration: LLM outputs are not byte-reproducible; empirical SII
+    2026-2 scripts are deterministic over fixed input files.
+  ars_version: 3.12.0
+  prompts:
+    hash_timing: skill-load
+    skill_md_hash: sha256:cc498228ccd6862ce0608c67d7a18701de42c1d926db2b2c5fbe6c7b76518fef
+  materials:
+    list_hash: sha256:ac5f0ded223e4787ace5f7294617d53f8b4dfafdd067d80b64ad4b84cf882b65
+    count: 18
+  flags:
+    ARS_PASSPORT_RESET: 1
+    ARS_CLAIM_AUDIT: 1
+  deliverables_staged:
+    stage1_scoping_brief: passports/stage1_scoping_brief.md
+    avenida4_critique: utsuelo_boveda/06_Literatura_HISDAC/06_Avenida_4_frente_a_HISDAC_Analisis_Critico.md
+    ip_meeting_interface: utsuelo_boveda/07_Reunion_IP/00_Interfaz_Reunion_IP.md
+    ip_meeting_canvas: utsuelo_boveda/07_Reunion_IP/Tablero_Visual_Decisiones_IP.canvas
+    post_ip_roadmap: utsuelo_boveda/07_Reunion_IP/01_Hoja_de_Ruta_Orquestador_Post_Reunion.md
+    formalization_f03: utsuelo_boveda/04_Formalizacion/F03_Inicializacion_y_Stock_Inicial.md
+    table_d4_ls: outputs/tables/d4_subcuenta_LS_y_sensibilidad_LN.csv
+    table_d7_audit: outputs/tables/d7_auditoria_tabla1_y_roles_rm.csv
+    sochigeo_deck_pdf: slides_sochigeo_2026/sochigeo_2026_utsuelo.pdf
+    sochigeo_script_pdf: slides_sochigeo_2026/script.pdf
+    pedagogical_plan: slides_pedagogico_2026/structure-plan.md
+    pedagogical_v1_pdf: slides_pedagogico_2026/v1_equilibrada.pdf
+    pedagogical_v2_pdf: slides_pedagogico_2026/v2_exhaustiva.pdf
+    pedagogical_v3_pdf: slides_pedagogico_2026/v3_pausada.pdf
+    pedagogical_script_v1_pdf: slides_pedagogico_2026/script_v1.pdf
+    pedagogical_script_v2_pdf: slides_pedagogico_2026/script_v2.pdf
+    pedagogical_script_v3_pdf: slides_pedagogico_2026/script_v3.pdf
+    pedagogical_comparative_md: slides_pedagogico_2026/backups/comparativa_narrativas_V1_V2_V3.md
+experiment_intake_declaration:
+  status: no_experiments_declared
+  declared_at: '2026-11-27T13:25:30Z'
+  declared_by: scholar
+compliance_history: []
+audit_artifact: []
+reset_boundary:
+- kind: boundary
+  hash: e84621d488b5
+  stage: 1.1-scoping
+  next: 1.2-deep-research-and-F03
+  generated_at: '2026-11-27T13:25:30Z'
+  session_marker: sess-20261127-s1-intake
+  version_label: v0.1-stage1-scoping
+  mode: socratic-to-full
+  verification_status: UNVERIFIED
+  pending_decision:
+    question: Confirmar encuadre de inicializacion SUN_t0 (I1-I3 y denominadores L_1..L_4),
+      presupuesto de 5 sesiones y ruta de avance hacia Sesion 2
+    options:
+    - value: continue_full
+      next_stage: 1.2-deep-research-and-F03
+      next_mode: full
+    - value: continue_socratic
+      next_stage: 1.2-deep-research-and-F03
+      next_mode: socratic
+    - value: adjust_scoping
+      next_stage: 1.1-scoping
+      next_mode: socratic
+    - value: abort
+      next_stage: null
+- kind: boundary
+  hash: 6d00eb858819
+  stage: 1.1-scoping-reconciled
+  next: 1.2-formalize-F03
+  generated_at: '2026-11-27T13:45:30Z'
+  session_marker: sess-20261127-s1-reconciled
+  version_label: v0.2-stage1-reconciled
+  mode: full
+  verification_status: UNVERIFIED
+  pending_decision:
+    question: Seleccionar avenidas de resolucion (A1-A4) para redactar F03_Inicializacion_y_Stock_Inicial.md
+      y pasar a replicacion completa
+    options:
+    - value: continue_all_avenues
+      next_stage: 1.2-formalize-F03
+      next_mode: full
+    - value: continue_custom_avenues
+      next_stage: 1.2-formalize-F03
+      next_mode: socratic
+    - value: abort
+      next_stage: null
+- kind: boundary
+  hash: 84e30bdd5df1
+  stage: 1.2-ip-meeting-interface
+  next: 1.3-post-ip-consolidation-and-F03
+  generated_at: '2026-11-27T16:16:00Z'
+  session_marker: sess-20261127-s1-ip-interface
+  version_label: v0.3-ip-meeting-ready
+  mode: full
+  verification_status: UNVERIFIED
+  pending_decision:
+    question: Registrar acuerdos D1-D8 de la reunion con el IP y avanzar a la consolidacion
+      de F03 y Guia de Reformulacion
+    options:
+    - value: apply_ip_decisions
+      next_stage: 1.3-post-ip-consolidation-and-F03
+      next_mode: full
+    - value: grill_me_debrief
+      next_stage: 1.3-post-ip-consolidation-and-F03
+      next_mode: socratic
+    - value: abort
+      next_stage: null
+- kind: resume
+  consumes_hash: 84e30bdd5df1
+  generated_at: '2026-11-29T19:59:13Z'
+  session_marker: sess-20261129-s2-sochigeo
+  chosen_branch: grill_me_debrief
+  user_override:
+    mode: full
+- kind: boundary
+  hash: a890b1ee2a3e
+  stage: 5-sochigeo-slides-compiled
+  next: 6-post-sochigeo-or-external-inputs
+  generated_at: '2026-11-29T23:48:37Z'
+  session_marker: sess-20261129-s2-sochigeo
+  version_label: v0.4-s02-sochigeo-ready
+  mode: full
+  verification_status: VERIFIED
+- kind: resume
+  consumes_hash: a890b1ee2a3e
+  generated_at: '2026-11-30T07:58:45Z'
+  session_marker: sess-20261130-s3-pedagogical-deck
+  user_override:
+    stage: 5b-pedagogical-formal-deck
+    mode: socratic-to-full
+- kind: boundary
+  hash: d772ec460380
+  stage: 5b-pedagogical-formal-deck-suite
+  next: 6-post-sochigeo-or-external-inputs
+  generated_at: '2026-11-30T10:00:19Z'
+  session_marker: sess-20261130-s3-pedagogical-deck
+  version_label: v0.5-s03-pedagogical-suite-ready
+  mode: full
+  verification_status: VERIFIED

@@ -4,7 +4,7 @@ tipo: gobernanza
 estado: propuesta_inicial
 version: "0.1"
 creado: 2026-11-12
-actualizado: 2026-11-12
+actualizado: 2026-11-29
 ---
 
 # Ciclo de trabajo y versiones
@@ -51,6 +51,6 @@ El cierre del piloto organizativo, el de una presentación y el de una versión 
 
 ## Continuidad entre sesiones
 
-Al retomar, revisar el registro de decisiones, los hitos y los archivos realmente existentes. Una modificación de definición exige revisar las notas que dependen de ella. Conservar nombres estables y señalar qué nota sustituye a cuál.
+Al retomar, **todo agente debe seguir el protocolo obligatorio de arranque definido en [[07 - Continuidad y cierres de sesion]]**: leer la nota de cierre más reciente en [[00_Indice_y_Protocolo_Cierre_Sesion]], revisar [[06 - Registro de decisiones y pendientes]], [[00_Interfaz_Reunion_IP]], el último `reset_boundary` de `passports/material_passport.yaml` y los archivos realmente existentes. Al concluir una sesión, registrar el cierre estandarizado usando [[PLANTILLA_Cierre_de_Sesion]]. Una modificación de definición exige revisar las notas que dependen de ella. Conservar nombres estables y señalar qué nota sustituye a cuál.
 
 El mecanismo de respaldo está pendiente de elección. El nombre de la carpeta del proyecto no acredita que exista control de versiones o una copia remota.

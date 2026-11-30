@@ -1,10 +1,16 @@
 ---
 tipo: inicio
 version: "piloto-0.1"
-actualizado: 2026-11-12
+actualizado: 2026-11-30
 ---
 
 # Utilización del suelo · Bóveda de investigación
+
+> [!tip] Acceso directo · Continuidad de sesiones y decisiones con el IP
+> - **Último cierre de sesión (`S03`):** [[S03_2026-11-30_Suite_Pedagogica_Beamer_V1_V2_V3]] · **Índice y protocolo:** [[00_Indice_y_Protocolo_Cierre_Sesion]]
+> - **Mesa interactiva de decisiones (`D1`–`D8`):** [[00_Interfaz_Reunion_IP]] · **Canvas:** [[Tablero_Visual_Decisiones_IP.canvas]]
+> - **Formalización consolidada:** [[F01_Formalizacion_SUN-FUN]] · [[F02_Formalizacion_SUN-FUN]] · [[F03_Inicializacion_y_Stock_Inicial]]
+> - **Análisis crítico HISDAC-US ↔ Avenida 4:** [[06_Avenida_4_frente_a_HISDAC_Analisis_Critico]]
 
 > **Piloto para conversar con el supervisor.** Herramienta personal de lectura y seguimiento, prevista para edición compartida. Las notas de ejemplo fueron preparadas por el asistente a partir del documento. Las observaciones personales del investigador usuario se incorporarán después de la reunión.
 
@@ -21,8 +27,10 @@ actualizado: 2026-11-12
 - **Lectura general:** [[Mapa del documento]].
 - **Conceptos:** [[Utilizacion del suelo]] · [[Uso y destino]] · [[BNUP - Bienes nacionales de uso publico]].
 - **Método:** [[SUN y FUN]].
-- **Discusión de ejemplo:** [[Que significa neto]].
-- **Organización:** [[00 - Leer primero]] · [[Estado y proximos pasos]].
+- **Formalización:** [[F01_Formalizacion_SUN-FUN]] · [[F02_Formalizacion_SUN-FUN]] · [[F03_Inicializacion_y_Stock_Inicial]].
+- **Literatura comparada y decisiones para el IP (HISDAC-US):** [[00_Indice_HISDAC_y_Decisiones_IP]].
+- **Discusión de ejemplo:** [[Que significa neto]] · [[Predio_vs_Lineas]].
+- **Organización y continuidad:** [[00 - Leer primero]] · [[07 - Continuidad y cierres de sesion]] · [[00_Indice_y_Protocolo_Cierre_Sesion]] · [[Estado y proximos pasos]].
 
 ## Cómo leer los estados
 

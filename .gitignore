@@ -1,6 +1,11 @@
 # Archivos temporales de lectura y renderizado
 /tmp/
 
+# Aislamiento LaTeX/Beamer y binarios pesados de datos SII
+/slides_sochigeo_2026/
+/slides_pedagogico_2026/
+/data/
+
 # Estado local de la interfaz de Obsidian
 /utsuelo_boveda/.obsidian/workspace.json
 /utsuelo_boveda/.obsidian/graph.json

@@ -4,7 +4,7 @@ tipo: gobernanza
 estado: propuesta_inicial
 version: "0.1"
 creado: 2026-11-12
-actualizado: 2026-11-12
+actualizado: 2026-11-29
 ---
 
 # Gobernanza de la bóveda
@@ -19,6 +19,7 @@ Esta carpeta reúne las reglas de trabajo y las decisiones necesarias para desar
 4. [[04 - Ciclo de trabajo y versiones]]: cómo incorporar notas, revisar cambios y preservar versiones.
 5. [[05 - Hitos y dependencias]]: entregas, condiciones de avance y asuntos por precisar.
 6. [[06 - Registro de decisiones y pendientes]]: origen de las orientaciones y propuestas abiertas.
+7. [[07 - Continuidad y cierres de sesion]]: protocolo obligatorio de arranque y cierre estandarizado en [[00_Indice_y_Protocolo_Cierre_Sesion|08_Cierres_de_Sesion]] (acoplado a la regla raíz `AGENTS.md`).
 
 ## Cómo usar esta carpeta
 
@@ -30,7 +31,7 @@ Antes de iniciar un piloto, basta con revisar las decisiones que afectan su alca
 
 ## Instrucción breve para futuras sesiones
 
-> Lee `00_Gobernanza/00 - Leer primero.md` y los seis documentos enlazados. Revisa el registro de decisiones y el estado real de la bóveda. Trabaja en el hito indicado por el usuario, conserva las atribuciones y registra los cambios sustantivos. No presentes propuestas del asistente como acuerdos del equipo.
+> Lee `00_Gobernanza/00 - Leer primero.md`, [[07 - Continuidad y cierres de sesion]] y **la nota de cierre más reciente** en [[00_Indice_y_Protocolo_Cierre_Sesion]] (además de [[00_Interfaz_Reunion_IP]] y el último `reset_boundary` de `passports/material_passport.yaml`). Revisa el registro de decisiones y el estado real de la bóveda. Trabaja en el hito indicado por el usuario, conserva las atribuciones y registra los cambios sustantivos y el cierre de sesión. No presentes propuestas del asistente como acuerdos del equipo.
 
 ## Estado actual
 

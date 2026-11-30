@@ -1,0 +1,16 @@
+Categoria,Registros,Pct_sobre_3213046,Nota
+PDF_Tabla1_Geocod_ArcGIS,2470844,76.9,"Valor impreso en Tabla 1 (p. 6): 76,9%"
+PDF_Tabla1_Geocod_MYMAPS,654387,20.37,"Valor impreso en Tabla 1 (p. 6): 20,37%"
+PDF_Tabla1_Ajuste_Manual,47431,1.48,"Valor impreso en Tabla 1 (p. 6): 1,47%"
+PDF_Tabla1_Total_Localizado,3172662,98.74,"Suma exacta ArcGIS+MYMAPS+Manual = 98,74%"
+PDF_Tabla1_Faltantes_Impresos,3421,0.11,"Tabla imprime 3.421 (0,11%) pero etiqueta 1,26%"
+PDF_Tabla1_Faltantes_Reales_Complemento,40384,1.26,"3.213.046 - 3.172.662 = 40.384 (1,26% exacto)"
+PDF_Tabla1_Discrepancia_Omitida,36963,1.15,Diferencia faltante entre suma impresa (3.176.083) y Total (3.213.046)
+PDF_Texto_p6_Predios_No_Agricolas,3523932,109.68,Brecha de 310.886 vs Total Tabla 1 (3.213.046)
+SII_2026_2_RM_Roles_Totales,3727627,116.02,"Total roles en BRORGA2441N (RM, 54 codigos SII)"
+SII_2026_2_RM_Roles_Area_Positiva,1502141,46.75,Roles con terreno propio > 0
+SII_2026_2_RM_Roles_Area_Cero,2225486,69.26,Unidades en copropiedad / bienes comunes (area=0)
+SII_2026_2_RM_AreaPos_ConLineasConsol,1435664,44.68,Panos fisicos con terreno>0 y lineas consolidadas (BUPL)
+SII_2026_2_RM_AreaPos_Eriazos_W,43225,1.35,Sitios eriazos W en RM
+SII_2026_2_RM_AreaPos_NoW_SinLineas_NBY,3377,0.11,Terrenos no-W sin lineas de construccion (NBY)
+SII_2026_2_RM_Roles_Con_Raw_Lineas,3673077,114.32,Roles individuales con al menos 1 linea valida en BRORGA2441NL

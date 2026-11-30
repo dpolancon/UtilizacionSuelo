@@ -11,13 +11,13 @@ actualizado: 2026-11-12
 
 ## Responsabilidades propuestas
 
-| Participante | Responsabilidad en este espacio | Límite de atribución |
-| --- | --- | --- |
-| Usuario | Orientar su espacio de trabajo, aportar observaciones, priorizar tareas y confirmar que una síntesis refleja su perspectiva | Su confirmación no se registra automáticamente como acuerdo colectivo |
-| Investigador principal o supervisor | Aportar orientaciones y decisiones científicas según su función en el proyecto | La relación entre ambos roles y su autoridad concreta están por precisar |
-| Otros investigadores | Aportar evidencia, discusión y decisiones en su ámbito | Registrar quién sostuvo cada posición y el alcance de su intervención |
-| Responsable del procesamiento de datos | Explicar el repositorio, las fuentes y los procedimientos cuando se disponga de ellos | No presumir acceso, permisos de difusión ni resultados reproducidos |
-| Asistente | Organizar, transcribir, contrastar fuentes, proponer interpretaciones y documentar cambios | No inventar acuerdos ni certificar por sí mismo decisiones científicas |
+| Participante                           | Responsabilidad en este espacio                                                                                             | Límite de atribución                                                     |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Usuario                                | Orientar su espacio de trabajo, aportar observaciones, priorizar tareas y confirmar que una síntesis refleja su perspectiva | Su confirmación no se registra automáticamente como acuerdo colectivo    |
+| Investigador principal o supervisor    | Aportar orientaciones y decisiones científicas según su función en el proyecto                                              | La relación entre ambos roles y su autoridad concreta están por precisar |
+| Otros investigadores                   | Aportar evidencia, discusión y decisiones en su ámbito                                                                      | Registrar quién sostuvo cada posición y el alcance de su intervención    |
+| Responsable del procesamiento de datos | Explicar el repositorio, las fuentes y los procedimientos cuando se disponga de ellos                                       | No presumir acceso, permisos de difusión ni resultados reproducidos      |
+| Asistente                              | Organizar, transcribir, contrastar fuentes, proponer interpretaciones y documentar cambios                                  | No inventar acuerdos ni certificar por sí mismo decisiones científicas   |
 
 ## Clases de decisión
 
